@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Davenport-Heilbronn de Bruijn-Newman Constant Lower Bound C_21c > 0.230607361896454..."
+  description: >-
+    Lean 4.36.0 formalization certifying the exact 150-digit rational parameter
+    t0Bound = 230607361896454609860659507485535027597918436770159633845891238585085722604652798531080245854305543741662285472855001218141782180005804588917640053949 / 10^150
+    for the heat-evolved Davenport-Heilbronn function dhH t z
+    (teorth/optimizationproblems constant 21c). Establishes a simple non-real
+    zero strictly in {Im z > 0} via analytic strip quadrature, shifted-contour
+    derivative bounds, 960-bit interval arithmetic, and Newton-Kantorovich
+    contraction.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CA"
+  msc2020:
+    - "11M41"
+    - "30C15"
+    - "65G20"
+
+sources:
+  - title: "The exact de Bruijn-Newman constant of the Davenport-Heilbronn function"
+    authors:
+      - "Dale James Raymond"
+    id: "doi:10.5281/zenodo.24765246"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24765246"
+    relationship: "adapts"
+    note: >-
+      Introduces the heat-flow integral for the Davenport-Heilbronn function,
+      establishes the Mellin-integral representation and de Bruijn monotonicity
+      for C_21c, and provides an upper bound 0.230607361896454609860659507486
+      (marked * in the problem table). This formalization certifies a 150-digit
+      lower bound on the non-real zero threshold of dhH t z in the same
+      normalization.
+    author_endorsement: "not-contacted"
+  - title: "Optimization Problems: Constant 21c (Davenport-Heilbronn de Bruijn-Newman constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/21c.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/21c.md"
+    relationship: "background"
+    note: >-
+      Problem registry entry defining C_21c and recording prior bounds including
+      the 120-digit lower bound
+      0.230607361896454609860659507485535027597918436770159633845891238585085722604652798531080245854305543741662285472855001218*
+      (Nakul Tiruviluamala, Dec 2026) and the upper bound of Dale James Raymond (Dec 2026).
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the period-5 mixing parameter dhKappa, odd character sequence
+    dhCoeff, heat-flow kernel dhPhi, integral dhH t z, differentiated Gaussian
+    Poisson theta symmetry, analytic strip trapezoidal quadrature error,
+    shifted-contour second-derivative bound, 960-bit outward-rounded integer
+    interval arithmetic, and Newton-Kantorovich simple zero enclosure for
+    t0Bound. Solution.lean and all DavenportHeilbronnDBN modules have zero
+    sorry; Challenge.lean contains the two comparator placeholder sorrys.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "DavenportHeilbronnDBN.dh_nonreal_simple_zero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "DavenportHeilbronnDBN.dh_eventual_real_zeros_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical zero search produced the rational center (x0, y0), disk
+        radius r = 10^-92, and parameter t0Bound; AI-assisted Lean 4.36.0 authoring
+        formalized the Gaussian Poisson theta symmetry, strip quadrature and
+        shifted-contour derivative bounds, interval arithmetic soundness, and
+        kernel-checked evaluation slices.
+
+fidelity:
+  divergences: >-
+    Challenge.lean defines the heat-evolved Fourier cosine integral dhH t z
+    directly for the Davenport-Heilbronn period-5 kernel dhPhi (integrated over
+    R; by evenness dhH = 2 * heatF, matching the (0, inf) zero set) and proves
+    that dhH t0Bound has a simple zero strictly in {Im z > 0}, implying
+    t0Bound < t for any real threshold t above which dhH s has only real zeros
+    for all s >= t (and hence inf >= t0Bound). Concluding the strict inequality
+    C_21c > t0Bound relies outside Lean on stability of simple non-real zeros
+    in t or attainability of the threshold. The equivalence between dhH 0 z and
+    the Mellin-integral Davenport-Heilbronn function, as well as de Bruijn's
+    monotonicity theorem that real-rootedness is preserved upward in t, are
+    background results from de Bruijn (1950), Newman (1976), and the unreviewed
+    Raymond (2026) preprint, not reproved in Lean.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Unreviewed. Statement definitions and standard axioms checked locally with
+    Lean 4.36.0 and Mathlib v4.36.0.
+
+alignment:
+  namespace: "DavenportHeilbronnDBN"
+  statements:
+    - source: "Existence of a simple upper-half-plane zero of H_{t0}(z) for the Davenport-Heilbronn kernel"
+      lean: "DavenportHeilbronnDBN.dh_nonreal_simple_zero"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exhibits z in the upper half-plane (0 < z.im) with dhH t0Bound z = 0
+        and deriv (dhH t0Bound) z != 0 via Newton-Kantorovich contraction on
+        closedBall z0Val (10^-92).
+    - source: "Strict lower bound on any real-zero threshold for dhH"
+      lean: "DavenportHeilbronnDBN.dh_eventual_real_zeros_threshold"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Deduces t0Bound < t for every real t such that dhH s has only real
+        zeros for all s >= t.

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DavenportHeilbronnDBN.dh_nonreal_simple_zero",
+    "DavenportHeilbronnDBN.dh_eventual_real_zeros_threshold"
+  ],
+  "definition_names": [
+    "DavenportHeilbronnDBN.dhKappa",
+    "DavenportHeilbronnDBN.dhCoeff",
+    "DavenportHeilbronnDBN.dhPhi",
+    "DavenportHeilbronnDBN.dhH",
+    "DavenportHeilbronnDBN.t0Bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
