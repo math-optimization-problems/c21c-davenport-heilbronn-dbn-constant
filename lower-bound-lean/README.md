@@ -1,4 +1,4 @@
-# Davenport-Heilbronn de Bruijn-Newman Constant (`C_21c > 0.230607361896454...`) — Lower Bound in Lean 4.36.0
+# Davenport-Heilbronn de Bruijn-Newman Constant (`C_21c >= 0.230607361896454...`) — Lower Bound in Lean 4.36.0
 
 Lean 4.36.0 + Mathlib v4.36.0 formalization certifying a 150-digit rational lower bound on the non-real zero threshold of the heat-evolved Davenport-Heilbronn function (`teorth/optimizationproblems` constant `21c`):
 

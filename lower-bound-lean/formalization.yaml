@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Davenport-Heilbronn de Bruijn-Newman Constant Lower Bound C_21c > 0.230607361896454..."
+  name: "Certified simple nonreal zero and lower bound >= 0.230607361896454... for the Davenport-Heilbronn heat flow (C_21c)"
   description: >-
     Lean 4.36.0 formalization certifying the exact 150-digit rational parameter
     t0Bound = 230607361896454609860659507485535027597918436770159633845891238585085722604652798531080245854305543741662285472855001218141782180005804588917640053949 / 10^150
