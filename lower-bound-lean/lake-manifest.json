@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "davenport-heilbronn-dbn-lower-bound",
+  "name": "davenport_heilbronn_dbn_lower_bound",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

@@ -1,4 +1,4 @@
-name = "davenport-heilbronn-dbn-lower-bound"
+name = "davenport_heilbronn_dbn_lower_bound"
 version = "0.1.0"
 defaultTargets = ["DavenportHeilbronnDBN", "Challenge", "Solution"]
 
